@@ -33,7 +33,8 @@ class Credentials(BaseModel):
 class CartEdit(BaseModel):
     dish_id:str=""
     quantity:int=Field(default=1,ge=0,le=50)
-    operation:Literal["add","set","remove","replace","clear"]="add"
+    operation:Literal["add","set","remove","replace","clear","swap"]="add"
+    replace_dish_id:str|None=None
     max_total:int|None=Field(default=None,ge=1)
     max_eta:int|None=Field(default=None,ge=1)
     exclude_allergens:list[str]|None=None

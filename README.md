@@ -148,7 +148,7 @@ Returns `{"token":"..."}`. The token is random, hashed at rest, expires after se
 |---|---|
 | `search_restaurants` | Open restaurants and eligible dishes; cuisine, price, rating, ETA, diet, spice, allergens. |
 | `get_menu` | Menu by restaurant ID, including eligibility and a reason for blocked items. |
-| `add_to_cart` | Add, set, remove, replace, clear; validate profile, explicit cap and ETA. |
+| `add_to_cart` | Add, set, remove, replace, swap, clear; validate profile, explicit cap and ETA. |
 | `view_cart` | User-scoped cart, line items, total, budget, revision and ETA. |
 | `preview_order` | User/revision-bound opaque single-use confirmation ID (five-minute expiry). |
 | `place_order` | Requires valid unused confirmation; checks high-total and budget overrides. |
@@ -239,11 +239,11 @@ The final strict run included 17 ordered outcomes, 14 alternative responses, 7 c
 
 | Independent checks | Result |
 |---|---:|
-| Official MCP protocol integration | 24/24 |
+| Official MCP protocol integration | 30/30 |
 | Backend store unit tests | 6/6 |
-| Agent synthetic-provider regressions | 20/20 |
+| Agent synthetic-provider regressions | 24/24 |
 
-These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark.
+These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark. The latest local hardening run retained the 37/40 strict sample result and all three explicit recoveries, with zero measured violations; the participant-side Gemini metrics above predate the final swap hardening. A live hosted rerun is still required.
 
 ### Reproduce
 
@@ -263,6 +263,8 @@ python scripts/evaluate_recovery.py --url http://127.0.0.1:8000 \
 1. The first full real-provider run passed 35/40. A verified no-match check and grounded repair fixed two newly discovered request failures.
 2. A second full run produced 36/40; the model had staged a dish for a vague request. A deterministic pre-planning clarification gate and read-only browse permissions corrected that behavior.
 3. The targeted real-app regression for that vague request passed in **72 ms, no provider call**. The final full hybrid run passed all 37 feasible strict checks; all three missing-inventory cases passed the explicit recovery flow.
+
+4. A relative-spice edit could retain a previous minimum-spice preference and conflict with the new request. Milder swaps now supersede that editable taste preference, preserve quantity and unrelated cart lines, keep all hard constraints, and invalidate previous checkout approval. New direct-MCP regressions also cover Jain and egg-only diet traps, combined allergens, cross-city isolation, and missing confirmation arguments.
 
 ## Competition requirement mapping
 

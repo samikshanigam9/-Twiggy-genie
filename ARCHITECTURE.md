@@ -43,7 +43,7 @@ Immutable restaurants/dishes are indexed in memory on startup (3,000 is small). 
 ## Agent behavior
 
 - Explicit "yes" is recognized by code. If no current confirmation is waiting, ask for a cart, not placement.
-- When there is a current cart, edits invalidate any previous confirmation. A new preview is created.
+- When there is a current cart, edits invalidate any previous confirmation. A new preview is created. A relative-spice swap resolves the intended cart line (or asks one question if ambiguous), finds a strictly milder eligible alternative through MCP, and atomically replaces that line while retaining its quantity, unrelated lines, dietary restrictions, allergens, cap and ETA.
 - If request is vague, ask one specific clarifying question. A known precise dish/cuisine request uses the search tools. If no exact safe match exists, search related terms without loosening allergens, diet, hard total or ETA. Offer distinct, grounded recipes with quantities, quote, ETA and an option number. Persist offers against the user’s current cart revision with a five-minute lifetime. A generic yes cannot select an option. An explicit selection rechecks menu and price before adding, and creates a separate checkout preview. If no options are safe, ask to choose a different dish.
 - Model tool functions are restricted to search, menu, add/edit cart and view. Only application code calls preview and place, or handles explicitly requested tracking/cancellation.
 - Local parser supports offline use, no claim that it equals an LLM. LLM-enabled planner can use natural language and schema-discovered calls; key and pricing required for live evaluation.

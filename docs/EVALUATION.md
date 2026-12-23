@@ -34,6 +34,10 @@ The local reports are independent verification using local mode; they must not b
 - **#04 something nice:** the follow-up run allowed Gemini to choose a dish for an ambiguous request. The new conservative generic-appetite classifier gates model planning, asks a single question, and leaves the cart untouched; a later bare yes cannot place an order. Explicit browsing receives no mutating model tools.
 - **#05, #15, #29:** the requested dish does not exist in the respective city's unmodified catalogue. Offer real related options; never fabricate stock or silently replace the requested dish. Keep strict failures visible.
 
+## Pre-deployment regression verification
+
+After the final participant-side report, the relative-spice swap and direct diet filter were hardened. The local-mode sample run retained 37/40 strict and 3/3 explicit recovery, with zero measured violations. Official MCP SDK integration checks passed 30/30, backend unit tests 6/6 and synthetic-provider agent checks 24/24, including atomic multi-line swaps and stale confirmations. Neither the supplied dataset nor the evaluation criteria were changed for this hardening. The hosted Gemini evaluation must be rerun separately.
+
 ## Reproducibility
 
 Follow README's commands. Run separately with and without Gemini to understand hybrid execution. For hosted evaluation use the real public HTTPS URL and configure the provider for that deployed process. Keep full reports, including failures and provider errors. Honest results matter more than optimistic claims.

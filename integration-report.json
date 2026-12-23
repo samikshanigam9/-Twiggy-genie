@@ -1,5 +1,5 @@
 {
-  "passed": 24,
+  "passed": 30,
   "checks": [
     "Unauthenticated MCP requests rejected",
     "Exactly eight required MCP tools discoverable",
@@ -24,6 +24,12 @@
     "Cross-user place_order rejected",
     "Cross-user track_order rejected",
     "Cross-user cancel_order rejected",
-    "Owner can cancel before dispatch"
+    "Owner can cancel before dispatch",
+    "More permissive tool diet cannot bypass Jain or combined allergens",
+    "Direct add cannot override Jain profile",
+    "Direct cross-city dish rejected",
+    "veg=false filters out veg and respects eggetarian profile",
+    "Eggetarian cannot add meat directly",
+    "Missing confirmation argument is rejected by MCP schema"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "passed": 20,
+  "passed": 24,
   "checks": [
     "Vague request needs clarification: something nice",
     "Bare yes after clarification cannot order: something nice",
@@ -18,6 +18,10 @@
     "Normal model tool calls go through real MCP and only preview",
     "Vague turn preserves existing cart",
     "Vague turn invalidates stale chat approval",
+    "Relative spice swap uses current cart, no conflicting stale hot preference",
+    "Atomic swap preserves other servings and total quantity",
+    "Replacement strictly milder and preserves all hard constraints",
+    "Relative swap invalidates original checkout confirmation",
     "Explicit browse cannot mutate via model tool calls",
     "429 is surfaced and never counted as successful model call",
     "Provider fallback respects restrictions and does not place"

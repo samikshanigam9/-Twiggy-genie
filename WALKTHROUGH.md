@@ -62,3 +62,7 @@ The second real Gemini-enabled run was 36/40 strict plus 3/3 consent-based recov
 ### Final participant-side verification
 
 37/40 strict and 3/3 separately recovered, 40/40 supported outcomes with zero measured violations. The run included 21 intents with real model responses and 9 provider-fallback intents (23 HTTP 429 responses); latency 5,352.5 ms and 4.825 tool calls on average. Never describe this as a purely Gemini-powered 40/40 exact-match result. Use the failure traces and actual source to demonstrate reasoning. Public deployment and test are separate steps.
+
+### Final pre-deployment hardening
+
+The relative-spice swap now supersedes the older taste preference without relaxing hard safety constraints. It preserves quantity and other cart lines, and a stale preview cannot authorize the revised cart. The official-client integration checks passed 30/30, store tests 6/6 and synthetic-provider agent regressions 24/24. The local planner still scored 37/40 strict and 3/3 recovery. These are local test results, not a new live Gemini run.

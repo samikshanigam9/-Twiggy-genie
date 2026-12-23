@@ -104,9 +104,9 @@ def get_menu(restaurant_id:str)->MenuResult:
     return MenuResult.model_validate(store.menu(uid(),restaurant_id))
 
 @mcp.tool()
-def add_to_cart(dish_id:str="",quantity:Annotated[int,Field(ge=0,le=50)]=1,operation:Literal["add","set","remove","replace","clear"]="add",max_total:Annotated[int|None,Field(ge=1)]=None,max_eta:Annotated[int|None,Field(ge=1)]=None,exclude_allergens:list[str]|None=None,diet:store.Diet|None=None)->Cart:
-    """Add a dish, set an exact quantity, remove it, replace the whole cart with one safe dish, or clear. Optional explicit hard total/ETA cap and additional restrictions persist until cart clear. All changes invalidate existing previews."""
-    return Cart.model_validate(store.add(uid(),dish_id,quantity,operation,max_total,max_eta,exclude_allergens,diet))
+def add_to_cart(dish_id:str="",quantity:Annotated[int,Field(ge=0,le=50)]=1,operation:Literal["add","set","remove","replace","clear","swap"]="add",max_total:Annotated[int|None,Field(ge=1)]=None,max_eta:Annotated[int|None,Field(ge=1)]=None,exclude_allergens:list[str]|None=None,diet:store.Diet|None=None,replace_dish_id:str|None=None)->Cart:
+    """Add a dish, set an exact quantity, remove it, replace the whole cart with one safe dish, clear, or atomically swap an existing line (replace_dish_id) preserving serving count and other cart items. Optional explicit hard total/ETA cap and additional restrictions persist until cart clear. All changes invalidate existing previews."""
+    return Cart.model_validate(store.add(uid(),dish_id,quantity,operation,max_total,max_eta,exclude_allergens,diet,replace_dish_id))
 
 @mcp.tool()
 def view_cart()->Cart:

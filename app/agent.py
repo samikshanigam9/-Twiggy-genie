@@ -55,6 +55,10 @@ def extract(text):
 
 def merge_constraints(old,new):
     result=dict(old)
+    # Spice is an editable taste preference (unlike diet, allergens, budget
+    # and ETA). A new explicit opposite preference supersedes the old one.
+    if "max_spice" in new and "min_spice" not in new:result.pop("min_spice",None)
+    if "min_spice" in new and "max_spice" not in new:result.pop("max_spice",None)
     for k,v in new.items():
         if k in ("max_total","max_eta"):result[k]=min(result[k],v) if k in result else v
         elif k=="exclude_allergens":result[k]=sorted(set(result.get(k,[]))|set(v))
@@ -214,9 +218,50 @@ def meal_rank(d,text):
         return (d["cuisine"] in {"Desserts","Street Food"},-d["rating"],d["delivery_eta"],d["price"])
     return (-d["rating"],d["delivery_eta"],d["price"])
 
+def relative_spice_edit(text):
+    """Generic requests to replace an item with a milder alternative."""
+    t=text.lower()
+    return bool(re.search(r"\b(swap|replace|change)\b",t) and re.search(r"\b(less spicy|milder|mild|not as spicy|lower spice)\b",t) and
+                (re.search(r"\b(something|anything|option|dish|meal)\b",t) or not re.search(r"\b(for|with|to)\b",t)))
+
+async def swap_for_milder(tools,state,text,p,current):
+    if not current["items"]:return "Which dish would you like to replace?", "clarification",current,None
+    target_text=re.split(r"\b(?:for|with|to)\b",text.lower(),maxsplit=1)[0]
+    words=set(re.findall(r"[a-z]+",target_text))-{"swap","replace","change","the","my","a","an","this","that","item","dish","please","it","me","can","you","could","i","want","would","like"}
+    matched=[line for line in current["items"] if words & set(re.findall(r"[a-z]+",line["name"].lower()))]
+    if words and len(matched)!=1 or not words and len(current["items"])!=1:
+        return "Which cart item would you like me to make less spicy?","clarification",current,None
+    old=matched[0] if words else current["items"][0]
+    if old["spice_level"]<=1:
+        return f'{old["name"]} already has the lowest spice level. Which other dish would you prefer?',"clarification",current,None
+    c=tools.constraints
+    # The source recipe is not a search term for a generic replacement.
+    c.pop("query",None);c.pop("cuisine",None);c.pop("restaurant_name",None);c.pop("min_spice",None)
+    maximum=old["spice_level"]-1
+    if re.search(r"\bmild\b",text.lower()):maximum=min(maximum,2)
+    c["max_spice"]=maximum;c["quantity"]=old["quantity"]
+    other_total=current["total"]-old["price"]*old["quantity"]
+    hard_caps=[v for v in (current.get("hard_cap"),c.get("max_total")) if v is not None]
+    cap=min(hard_caps) if hard_caps else max(p["budget"],current["total"])
+    remaining=(cap-other_total)//old["quantity"]
+    if remaining<1:return "There is no budget remaining for a substitute. Which cart item would you like to change?","clarification",current,None
+    args={"max_spice":maximum,"max_price":remaining,"limit":100}
+    data=await tools.call("search_restaurants",args)
+    # Generic swaps should select a different recipe, not rename a portion variant.
+    recipe=lambda name:re.sub(r" \([^)]*\)","",name).lower()
+    choices=[d for d in data["dishes"] if recipe(d["name"])!=recipe(old["name"]) and d["spice_level"]<old["spice_level"]]
+    if "paneer" in words:choices=[d for d in choices if "paneer" not in d["name"].lower()]
+    if not choices:return "I couldn't find a less-spicy substitute that fits your restrictions and budget. Would you like another dish?","clarification",current,None
+    selected=min(choices,key=lambda d:meal_rank(d,text))
+    await tools.call("add_to_cart",{"dish_id":selected["id"],"operation":"swap","replace_dish_id":old["id"]})
+    c["query"]=recipe(selected["name"]);c["cuisine"]=selected["cuisine"]
+    return await make_preview(tools,state)
+
 async def local_plan(tools,state,text,p):
     t=text.lower();c=tools.constraints
     current=await tools.call("view_cart")
+    if relative_spice_edit(text):
+        return await swap_for_milder(tools,state,text,p,current)
     # Do not interpret bare quantity edits as new food orders.
     if re.search(r"\b(make it|make that|set quantity|quantity to)\b",t):
         if not current["items"]:return "What dish would you like two of?", "clarification",current,None
@@ -426,7 +471,7 @@ async def run_turn(token,uid,text,emit:Callable[[dict],Awaitable[None]]):
                         state.pop("pending",None)
                         state.pop("alternative",None)
                         # State-sensitive actions are deterministic even when an LLM is configured.
-                        special=bool(re.search(r"\b(make it|make that|quantity|clear|empty|remove|delete|track|cancel|usual|same as last|order status)\b",text,re.I))
+                        special=relative_spice_edit(text) or bool(re.search(r"\b(make it|make that|quantity|clear|empty|remove|delete|track|cancel|usual|same as last|order status)\b",text,re.I))
                         if not special and needs_food_clarification(text,fresh):
                             # Resolve ambiguity before model planning. No cart mutation,
                             # and old checkout consent was invalidated above.

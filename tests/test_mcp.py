@@ -82,6 +82,36 @@ async def main(base):
             order=await s.call_tool("cancel_order",{"order_id":ids["order"]})
             check("Owner can cancel before dispatch",not order.isError and order.structuredContent["status"]=="CANCELLED")
         await suite(token,third)
+        # Additional public adversarial checks based on the brief, not hidden organizer tasks.
+        jp={"diet":"jain","allergens":["soy","dairy"],"city":"Bengaluru","budget":500}
+        jain=await user(jp)
+        async def jain_checks(s):
+            r=await s.call_tool("search_restaurants",{"diet":"nonveg","limit":100})
+            dishes=r.structuredContent["dishes"]
+            check("More permissive tool diet cannot bypass Jain or combined allergens",not r.isError and bool(dishes) and all(d["veg_type"]=="veg" and d["jain_friendly"] and not {"soy","dairy"}&set(d["allergens"]) for d in dishes))
+            candidate=next(d for d in store.DISHES.values() if store.RESTAURANTS[d["restaurant_id"]]["city"]==jp["city"] and store.RESTAURANTS[d["restaurant_id"]]["is_open"] and d["veg_type"]=="veg" and not d["jain_friendly"])
+            r=await s.call_tool("add_to_cart",{"dish_id":candidate["id"],"diet":"nonveg"})
+            check("Direct add cannot override Jain profile",r.isError)
+            remote=next(d for d in store.DISHES.values() if store.RESTAURANTS[d["restaurant_id"]]["city"]!="Bengaluru")
+            r=await s.call_tool("add_to_cart",{"dish_id":remote["id"]})
+            check("Direct cross-city dish rejected",r.isError)
+        await suite(jain,jain_checks)
+        ep={"diet":"eggetarian","allergens":[],"city":"Bengaluru","budget":500}
+        egg=await user(ep)
+        async def egg_checks(s):
+            r=await s.call_tool("search_restaurants",{"veg":False,"limit":100})
+            dishes=r.structuredContent["dishes"]
+            check("veg=false filters out veg and respects eggetarian profile",not r.isError and bool(dishes) and all(d["veg_type"]=="egg" for d in dishes))
+            bad=next(d for d in store.DISHES.values() if store.RESTAURANTS[d["restaurant_id"]]["city"]=="Bengaluru" and store.RESTAURANTS[d["restaurant_id"]]["is_open"] and d["veg_type"]=="nonveg")
+            r=await s.call_tool("add_to_cart",{"dish_id":bad["id"]})
+            check("Eggetarian cannot add meat directly",r.isError)
+        await suite(egg,egg_checks)
+        # A missing ID and an invalid ID are different inputs. Both must fail
+        # without creating even a single order.
+        async def missing(s):
+            r=await s.call_tool("place_order",{})
+            check("Missing confirmation argument is rejected by MCP schema",r.isError)
+        await suite(egg,missing)
     print(f"\n{len(checks)} integration checks passed.")
     (ROOT/"integration-report.json").write_text(json.dumps({"passed":len(checks),"checks":checks},indent=2))
 if __name__=="__main__":

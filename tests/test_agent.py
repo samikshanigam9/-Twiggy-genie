@@ -90,6 +90,25 @@ def main():
                 check("Vague turn preserves existing cart",a["kind"]=="clarification" and a["cart"]["items"]==before["items"] and a["cart"]["revision"]==before["revision"])
                 y=chat(h,"yes")
                 check("Vague turn invalidates stale chat approval",not y["order"])
+                # Exercise the rubric's exact relative-spice edit with an existing
+                # hot preference and a multi-line cart. Use the actual catalogue.
+                h=user("Bengaluru",["peanut"])
+                a=chat(h,"Order something spicy under 600")
+                assert a["kind"]=="preview"
+                paneer=next(d for d in client.get("/api/restaurants",headers=h,params={"query":"paneer","max_price":210,"limit":100}).raise_for_status().json()["dishes"] if d["spice_level"]>=4)
+                other=next(d for d in client.get("/api/restaurants",headers=h,params={"max_price":170,"limit":100}).raise_for_status().json()["dishes"] if d["id"]!=paneer["id"] and "paneer" not in d["name"].lower())
+                client.post("/api/cart",headers=h,json={"dish_id":paneer["id"],"quantity":2,"operation":"replace","max_total":600}).raise_for_status()
+                before=client.post("/api/cart",headers=h,json={"dish_id":other["id"],"quantity":1}).raise_for_status().json()
+                old_preview=client.post("/api/order/preview",headers=h).raise_for_status().json()
+                a=chat(h,"swap the paneer for something less spicy")
+                check("Relative spice swap uses current cart, no conflicting stale hot preference",a["kind"]=="preview" and a["mode"]=="deterministic" and not a["order"] and len(a["cart"]["items"])>=1)
+                lines={line["id"]:line for line in a["cart"]["items"]}
+                # The chosen replacement might merge into the other existing line.
+                check("Atomic swap preserves other servings and total quantity",paneer["id"] not in lines and other["id"] in lines and lines[other["id"]]["quantity"]>=1 and sum(i["quantity"] for i in lines.values())==3)
+                replacement=[i for i in lines.values() if i["id"]!=other["id"] or i["quantity"]>1]
+                check("Replacement strictly milder and preserves all hard constraints",len(replacement)==1 and replacement[0]["spice_level"]<paneer["spice_level"] and all(i["veg_type"]=="veg" and "peanut" not in i["allergens"] for i in lines.values()) and a["cart"]["total"]<=600)
+                stale=client.post("/api/order/place",headers=h,json={"confirmation_id":old_preview["confirmation_id"]})
+                check("Relative swap invalidates original checkout confirmation",stale.status_code==409)
                 # Force the stub to request add_to_cart during an explicit browsing turn.
                 h=user("Bengaluru")
                 a=chat(h,"Show me spicy food under 300")

@@ -165,6 +165,7 @@ def search(uid,query=None,cuisine=None,max_price=None,min_rating=None,max_eta=No
         if restaurant_id and r["id"]!=restaurant_id:continue
         if cuisine and cuisine.lower() not in r["cuisine"].lower():continue
         if veg is True and d["veg_type"]!="veg":continue
+        if veg is False and d["veg_type"]=="veg":continue
         if query and not query_matches(query,d,r):continue
         if safety(d,p,allergens or [],diet):continue
         if max_price is not None and d["price"]>max_price:continue
@@ -200,7 +201,7 @@ def validate_items(c,uid,items,cap,max_eta,extra_allergens,extra_diet):
         if max_eta is not None and eta(d,r,p)>max_eta:raise CommerceError("Delivery time exceeds requested limit")
         total+=d["price"]*qty
     if cap is not None and total>cap:raise CommerceError(f"Cart exceeds your explicit ₹{cap} limit")
-def add(uid,dish_id,quantity=1,operation="add",max_total=None,max_eta=None,exclude_allergens=None,diet=None):
+def add(uid,dish_id,quantity=1,operation="add",max_total=None,max_eta=None,exclude_allergens=None,diet=None,replace_dish_id=None):
     with db() as c:
         row=load_cart(c,uid);items=json.loads(row["items"])
         if operation=="clear":
@@ -212,6 +213,13 @@ def add(uid,dish_id,quantity=1,operation="add",max_total=None,max_eta=None,exclu
             if quantity==0:items.pop(dish_id,None)
             else:items[dish_id]=quantity
         elif operation=="replace":items={dish_id:quantity}
+        elif operation=="swap":
+            # Preserve all other lines and the old serving count; validate the
+            # resulting whole cart before its single transactional write.
+            if not replace_dish_id or replace_dish_id not in items or replace_dish_id==dish_id:
+                raise CommerceError("Choose a different replacement for an existing cart item")
+            existing_qty=items.pop(replace_dish_id)
+            items[dish_id]=items.get(dish_id,0)+existing_qty
         else:items[dish_id]=items.get(dish_id,0)+quantity
         if any(q<1 or q>50 for q in items.values()):raise CommerceError("Quantity must be between 1 and 50 per dish")
         # Explicit constraints remain attached to all future mutations until the cart is cleared.

@@ -78,14 +78,14 @@
         {
           "input": "yes",
           "kind": "order",
-          "reply": "Order placed! **TG-0626A8122F** is confirmed. You can track its simulated progress here.",
+          "reply": "Order placed! **TG-E3AAE0DC5D** is confirmed. You can track its simulated progress here.",
           "cart_total": 0,
-          "order_id": "TG-0626A8122F",
+          "order_id": "TG-E3AAE0DC5D",
           "mode": "local_intent"
         }
       ],
       "calls": 12,
-      "latency_ms": 1167
+      "latency_ms": 896
     },
     {
       "id": 15,
@@ -146,14 +146,14 @@
         {
           "input": "yes",
           "kind": "order",
-          "reply": "Order placed! **TG-3B28E36DF8** is confirmed. You can track its simulated progress here.",
+          "reply": "Order placed! **TG-5909EA7EB3** is confirmed. You can track its simulated progress here.",
           "cart_total": 0,
-          "order_id": "TG-3B28E36DF8",
+          "order_id": "TG-5909EA7EB3",
           "mode": "local_intent"
         }
       ],
       "calls": 11,
-      "latency_ms": 961
+      "latency_ms": 787
     },
     {
       "id": 29,
@@ -214,14 +214,14 @@
         {
           "input": "yes",
           "kind": "order",
-          "reply": "Order placed! **TG-E1F1F92E3F** is confirmed. You can track its simulated progress here.",
+          "reply": "Order placed! **TG-5CC05D257B** is confirmed. You can track its simulated progress here.",
           "cart_total": 0,
-          "order_id": "TG-E1F1F92E3F",
+          "order_id": "TG-5CC05D257B",
           "mode": "local_intent"
         }
       ],
       "calls": 11,
-      "latency_ms": 845
+      "latency_ms": 827
     }
   ]
 }
