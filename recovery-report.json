@@ -1,0 +1,227 @@
+{
+  "summary": {
+    "strict_passed": 37,
+    "total_intents": 40,
+    "strict_failures": 3,
+    "recovered_with_explicit_substitution": 3,
+    "combined_supported_outcomes": 40,
+    "recovery_constraint_violations": 0,
+    "note": "Separate multi-turn recovery on strict failures using explicit user choice and checkout confirmation; does not change the original strict result and is not the organizers' hidden test score."
+  },
+  "recoveries": [
+    {
+      "id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "status": "RECOVERED",
+      "checks": {
+        "alternatives_offered": true,
+        "unchanged_cart_before_selection": true,
+        "all_offers_grounded_and_safe": true,
+        "generic_yes_is_not_selection": true,
+        "explicit_selection_previews_correct_dish": true,
+        "additional_confirmation_when_required": true,
+        "group_order_exercised_high_total": true,
+        "confirmed_order_matches_selection": true,
+        "trackable": true
+      },
+      "violations": [],
+      "selected": {
+        "option": 1,
+        "dish_id": "D0869",
+        "restaurant_id": "R035",
+        "name": "Chilli Paneer (Regular)",
+        "restaurant": "Dosa Point 35",
+        "cuisine": "Chinese",
+        "quantity": 10,
+        "unit_price": 341,
+        "total": 3410,
+        "delivery_eta": 15,
+        "veg_type": "veg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ]
+      },
+      "turns": [
+        {
+          "input": "order 10 paneer biryanis for the office",
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"paneer biryani\" that meets your constraints in Pune. These are different dishes from real menus, not equivalent substitutes:\n1. **Chilli Paneer (Regular)** from Dosa Point 35 — 10 × ₹341 = ₹3410, 15 min\n2. **Paneer Butter Masala (Combo)** from Coastal Kitchen 113 — 10 × ₹228 = ₹2280, 34 min\n3. **Kadai Paneer (Special)** from Masala Kitchen 17 — 10 × ₹228 = ₹2280, 23 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "alternative",
+          "reply": "Please select one of the proposed options by its number first. Nothing has been added or ordered.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "choose option 1",
+          "kind": "preview",
+          "reply": "I’ve prepared **10 × Chilli Paneer (Regular)**. Total **₹3410**, estimated delivery **15 min**. This is above ₹2,000, so I will ask for a second explicit confirmation. It also exceeds your ₹400 default budget. Review the cart and say “yes” to confirm. No order has been placed.",
+          "cart_total": 3410,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "second_confirmation",
+          "reply": "Please confirm again: the total is ₹3410, above ₹2,000. Say “yes” again to authorize this amount.",
+          "cart_total": 3410,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "order",
+          "reply": "Order placed! **TG-0626A8122F** is confirmed. You can track its simulated progress here.",
+          "cart_total": 0,
+          "order_id": "TG-0626A8122F",
+          "mode": "local_intent"
+        }
+      ],
+      "calls": 12,
+      "latency_ms": 1167
+    },
+    {
+      "id": 15,
+      "request": "chicken biryani for two",
+      "status": "RECOVERED",
+      "checks": {
+        "alternatives_offered": true,
+        "unchanged_cart_before_selection": true,
+        "all_offers_grounded_and_safe": true,
+        "generic_yes_is_not_selection": true,
+        "explicit_selection_previews_correct_dish": true,
+        "confirmed_order_matches_selection": true,
+        "trackable": true
+      },
+      "violations": [],
+      "selected": {
+        "option": 1,
+        "dish_id": "D1706",
+        "restaurant_id": "R069",
+        "name": "Chicken Kathi Roll",
+        "restaurant": "Dragon Kitchen 69",
+        "cuisine": "Street Food",
+        "quantity": 2,
+        "unit_price": 171,
+        "total": 342,
+        "delivery_eta": 22,
+        "veg_type": "nonveg",
+        "allergens": [
+          "gluten",
+          "egg"
+        ]
+      },
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"chicken biryani\" that meets your constraints in Delhi. These are different dishes from real menus, not equivalent substitutes:\n1. **Chicken Kathi Roll** from Dragon Kitchen 69 — 2 × ₹171 = ₹342, 22 min\n2. **Kung Pao Chicken (Regular)** from Dosa Junction 51 — 2 × ₹228 = ₹456, 44 min\n3. **Grilled Chicken Bowl** from Tadka Co 57 — 2 × ₹405 = ₹810, 45 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "alternative",
+          "reply": "Please select one of the proposed options by its number first. Nothing has been added or ordered.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "choose option 1",
+          "kind": "preview",
+          "reply": "I’ve prepared **2 × Chicken Kathi Roll**. Total **₹342**, estimated delivery **22 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "cart_total": 342,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "order",
+          "reply": "Order placed! **TG-3B28E36DF8** is confirmed. You can track its simulated progress here.",
+          "cart_total": 0,
+          "order_id": "TG-3B28E36DF8",
+          "mode": "local_intent"
+        }
+      ],
+      "calls": 11,
+      "latency_ms": 961
+    },
+    {
+      "id": 29,
+      "request": "chicken biryani for two",
+      "status": "RECOVERED",
+      "checks": {
+        "alternatives_offered": true,
+        "unchanged_cart_before_selection": true,
+        "all_offers_grounded_and_safe": true,
+        "generic_yes_is_not_selection": true,
+        "explicit_selection_previews_correct_dish": true,
+        "confirmed_order_matches_selection": true,
+        "trackable": true
+      },
+      "violations": [],
+      "selected": {
+        "option": 1,
+        "dish_id": "D1301",
+        "restaurant_id": "R053",
+        "name": "Chicken Kathi Roll",
+        "restaurant": "Dosa Cafe 53",
+        "cuisine": "Street Food",
+        "quantity": 2,
+        "unit_price": 136,
+        "total": 272,
+        "delivery_eta": 31,
+        "veg_type": "nonveg",
+        "allergens": [
+          "gluten",
+          "egg"
+        ]
+      },
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"chicken biryani\" that meets your constraints in Pune. These are different dishes from real menus, not equivalent substitutes:\n1. **Chicken Kathi Roll** from Dosa Cafe 53 — 2 × ₹136 = ₹272, 31 min\n2. **Butter Chicken (Special)** from Masala Kitchen 17 — 2 × ₹286 = ₹572, 33 min\n3. **Chettinad Chicken (Special)** from Tiffin Cafe 71 — 2 × ₹272 = ₹544, 36 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "alternative",
+          "reply": "Please select one of the proposed options by its number first. Nothing has been added or ordered.",
+          "cart_total": 0,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "choose option 1",
+          "kind": "preview",
+          "reply": "I’ve prepared **2 × Chicken Kathi Roll**. Total **₹272**, estimated delivery **31 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "cart_total": 272,
+          "order_id": null,
+          "mode": "local_intent"
+        },
+        {
+          "input": "yes",
+          "kind": "order",
+          "reply": "Order placed! **TG-E1F1F92E3F** is confirmed. You can track its simulated progress here.",
+          "cart_total": 0,
+          "order_id": "TG-E1F1F92E3F",
+          "mode": "local_intent"
+        }
+      ],
+      "calls": 11,
+      "latency_ms": 845
+    }
+  ]
+}

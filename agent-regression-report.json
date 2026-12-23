@@ -1,0 +1,26 @@
+{
+  "passed": 20,
+  "checks": [
+    "Vague request needs clarification: something nice",
+    "Bare yes after clarification cannot order: something nice",
+    "Vague request needs clarification: Could you get me anything tasty please?",
+    "Bare yes after clarification cannot order: Could you get me anything tasty please?",
+    "Vague request needs clarification: I'm hungry",
+    "Bare yes after clarification cannot order: I'm hungry",
+    "Vague request needs clarification: I want a good meal",
+    "Bare yes after clarification cannot order: I want a good meal",
+    "Unavailable dessert gets grounded no-match rather than unsupported prose",
+    "Successful provider use measured during repair",
+    "Broad meal is staged even if the model only recommends",
+    "Meal is a safe main dish, not a snack",
+    "Checkout is real MCP and not counted as LLM execution",
+    "Explicit browsing does not force a cart",
+    "Normal model tool calls go through real MCP and only preview",
+    "Vague turn preserves existing cart",
+    "Vague turn invalidates stale chat approval",
+    "Explicit browse cannot mutate via model tool calls",
+    "429 is surfaced and never counted as successful model call",
+    "Provider fallback respects restrictions and does not place"
+  ],
+  "provider": "local synthetic stub; not Gemini"
+}

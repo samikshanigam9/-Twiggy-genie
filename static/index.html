@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f67839"><title>Twiggy Genie — cravings, understood.</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="/" aria-label="Twiggy Genie home"><span class="brand-mark">✳</span><span>Twiggy<span class="brand-accent">.</span><small>GENIE</small></span></a>
+  <button class="location" id="locationButton"><span class="loc-icon">⌖</span><span><small>DELIVERING TO</small><strong id="locationText">Bengaluru</strong></span><span>⌄</span></button>
+  <nav><button class="nav-active" id="homeNav">Explore</button><button id="ordersNav">Your orders</button><button id="mcpNav">MCP connect <span class="tiny-dot"></span></button></nav>
+  <button class="profile-btn" id="profileButton" aria-label="Profile"><span class="avatar">G</span><span id="profileName">Guest</span><span>⌄</span></button>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy">
+  <p class="eyebrow"><span class="sparkle">✦</span> YOUR AI FOOD CONCIERGE</p>
+  <h1>Craving something?<br> <em>Just ask Genie.</em></h1>
+  <p>From spicy street food to comforting biryani, discover meals that fit your taste, dietary needs and budget.</p>
+  <div class="hero-prompt"><span class="genie-small">✳</span><button id="heroStart">Find my perfect meal <span>↗</span></button></div>
+  <div class="hero-notes"><span>✓ Diet-aware</span><span>✓ Allergy filters</span><span>✓ You confirm every order</span></div>
+ </div>
+ <div class="hero-image"><div class="hero-image-fallback"><span>🍛</span><span>🥘</span><span>🥗</span></div><div class="photo-tag"><span>✦</span> A little magic in every meal.</div></div>
+</section>
+<section class="quick-area">
+ <div class="section-top"><div><p class="overline">FIND YOUR FLAVOUR</p><h2>What's on your mind?</h2></div><span class="hint">Tap a craving to start</span></div>
+ <div class="category-grid" id="categories">
+  <button class="category" data-prompt="Order me a biryani under 300"><span class="category-art biryani">🍚</span><span>Biryani</span><small>Fragrant & hearty</small></button>
+  <button class="category" data-prompt="Order South Indian food under 250"><span class="category-art south">🥞</span><span>South Indian</span><small>Crispy & comforting</small></button>
+  <button class="category" data-prompt="Order Chinese food under 350"><span class="category-art chinese">🍜</span><span>Chinese</span><small>Wok-tossed</small></button>
+  <button class="category" data-prompt="Order a light healthy lunch"><span class="category-art healthy">🥗</span><span>Healthy</span><small>Fresh & balanced</small></button>
+  <button class="category" data-prompt="Order something spicy under 300"><span class="category-art spicy">🌶️</span><span>Spicy</span><small>Turn up the heat</small></button>
+  <button class="category" data-prompt="Order dessert under 150"><span class="category-art dessert">🍮</span><span>Desserts</span><small>Sweet endings</small></button>
+ </div>
+</section>
+<div class="workspace-heading"><div><p class="overline">FROM CRAVING TO CART</p><h2>Your Genie session</h2></div><div class="status-pill"><i></i><span id="engineStatus">Connecting...</span></div></div>
+<section class="workbench" id="workbench">
+ <article class="chat-panel">
+   <div class="chat-header"><span class="genie-avatar">✳</span><div><strong>Genie</strong><small>Your personal food assistant</small></div><button id="speakToggle" class="icon-btn" title="Read responses aloud" aria-label="Toggle speech">♬</button></div>
+   <div class="chat-scroll" id="messages" aria-live="polite">
+    <div class="message assistant"><span class="mini-avatar">✳</span><div class="bubble"><strong>Hey, foodie! 👋</strong><p>Tell me what you're craving. I'll check real menus, your diet, budget and allergies before suggesting a meal.</p><p class="small-note">Try “something spicy under ₹300 in 30 minutes, no peanuts”.</p></div></div>
+   </div>
+   <div class="prompt-chips" id="promptChips"><button data-prompt="Order something spicy under 300 in 30 minutes">🌶️ Spicy under ₹300</button><button data-prompt="Order a light Jain lunch">🥗 Jain-friendly meal</button><button data-prompt="Order my usual">↻ My usual</button></div>
+   <form class="compose" id="compose"><button type="button" id="micButton" class="mic-button" aria-label="Voice ordering">♩</button><textarea id="chatInput" rows="1" placeholder="Tell Genie what you're craving…" required maxlength="2000"></textarea><button type="submit" id="sendButton" class="send-button" aria-label="Send message">↑</button></form>
+   <div class="chat-foot"><span>✦ Real MCP tools · Simulated checkout</span><button id="traceToggle">Hide tool trace</button></div>
+ </article>
+ <aside class="side">
+  <article class="cart-panel">
+   <div class="card-head"><div><p class="overline">YOUR SELECTION</p><h3>Live cart <span id="cartCount">0</span></h3></div><button id="clearCart" class="text-button" hidden>Clear</button></div>
+   <div id="cartItems" class="cart-items"><div class="empty-cart"><div>🛒</div><strong>Nothing in the cart yet</strong><p>Tell Genie what you're in the mood for.</p></div></div>
+   <div class="cart-totals"><div><span>Item total</span><strong id="itemTotal">₹0</strong></div><div><span>Estimated delivery</span><strong id="etaTotal">—</strong></div><div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div><p class="budget-line" id="cartBudget">Default budget ₹500</p></div>
+   <button id="checkout" class="primary full" disabled>Review my order <span>→</span></button>
+   <p class="cart-note">No order is placed without your explicit confirmation.</p>
+  </article>
+  <article class="guard-panel"><div class="guard-top"><span class="shield">✓</span><div><strong>Food safety preferences</strong><small>Enforced by the backend</small></div></div><div id="guardTags" class="tags"></div><p id="guardDetails">Your diet and selected allergens are checked before items enter the cart.</p><button class="text-button" id="editPrefs">Edit preferences →</button></article>
+  <article class="order-panel" id="orderPanel" hidden><h3>Order tracking</h3><p id="orderId"></p><div id="timeline"></div><button id="cancelOrder" class="text-button">Cancel order</button></article>
+ </aside>
+</section>
+<section class="discover"><div class="section-top"><div><p class="overline">CURATED FOR YOU</p><h2>Menu picks near you</h2></div><button class="text-button" id="refreshPicks">Refresh ↻</button></div><div class="dish-grid" id="dishGrid"><p class="hint">Loading your recommendations…</p></div></section>
+</main>
+<footer><div><span class="brand-mark small">✳</span> <strong>Twiggy Genie</strong></div><p>India AI Open · Demo dataset · No real food orders or payments</p><button class="text-button" id="footerMcp">Connect an MCP client ↗</button></footer>
+<dialog id="profileDialog"><form id="profileForm"><div class="dialog-head"><div><p class="overline">MAKE IT YOURS</p><h2>Your food profile</h2></div><button type="button" class="close" data-close="profileDialog">×</button></div><div id="accountBox" class="account-info"><span id="accountStatus">Using a demo account</span><button type="button" id="authOpen" class="text-button">Sign in / sign up</button></div><div class="dialog-actions"><button type="button" id="profileOrders" class="text-button">Your orders →</button><button type="button" id="signOut" class="text-button">New demo / sign out</button></div>
+<label>Delivery city<select id="citySelect"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+<label>Address<input id="addressInput" placeholder="Delivery address (optional for demo)" maxlength="250"></label><div class="form-row"><label>Latitude (optional)<input id="latInput" type="number" step="any" min="-90" max="90" placeholder="City centre"></label><label>Longitude (optional)<input id="lngInput" type="number" step="any" min="-180" max="180" placeholder="City centre"></label></div><button type="button" class="text-button" id="useLocation">Use my delivery coordinates ↗</button>
+<div class="form-row"><label>Diet<select id="dietSelect"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label><label>Default budget (₹)<input id="budgetInput" type="number" min="1" max="100000" required></label></div>
+<label>Allergens</label><div class="allergy-grid" id="allergyOptions"></div><p class="small-note">The dataset's allergen labels are synthetic and are not medical or restaurant safety guarantees. Changing your profile clears your current cart.</p><button class="primary full">Save preferences →</button></form></dialog>
+<dialog id="authDialog"><form id="authForm"><div class="dialog-head"><h2 id="authTitle">Sign in</h2><button type="button" class="close" data-close="authDialog">×</button></div><label>Name<input id="nameInput" placeholder="Your name" hidden></label><label>Email<input type="email" id="emailInput" required></label><label>Password<input type="password" minlength="8" maxlength="128" id="passwordInput" required></label><button class="primary full" id="authSubmit">Sign in</button><button type="button" class="text-button" id="authSwitch">Create an account</button></form></dialog>
+<dialog id="mcpDialog"><div class="dialog-head"><div><p class="overline">DEVELOPER TOOLS</p><h2>Connect your AI assistant</h2></div><button class="close" data-close="mcpDialog">×</button></div><p>Use a Streamable HTTP MCP client with your bearer token. The same tools power Genie and external assistants.</p><label>Endpoint<input id="mcpEndpoint" readonly></label><label>Bearer token<input id="mcpToken" readonly type="password"></label><div class="dialog-actions"><button class="primary" id="copyConfig">Copy Cursor config</button><button class="secondary" id="copyToken">Copy token</button></div><p class="small-note">Keep your token private. In MCP Inspector choose Streamable HTTP, paste the endpoint, and add an Authorization header: Bearer &lt;token&gt;.</p><div class="mcp-tool-list"><span>search_restaurants</span><span>get_menu</span><span>add_to_cart</span><span>view_cart</span><span>preview_order</span><span>place_order</span><span>track_order</span><span>cancel_order</span></div></dialog>
+<dialog id="ordersDialog"><div class="dialog-head"><h2>Your orders</h2><button class="close" data-close="ordersDialog">×</button></div><div id="orderList"></div></dialog>
+<div id="toast" role="status"></div><script src="/static/app.js"></script>
+</body></html>

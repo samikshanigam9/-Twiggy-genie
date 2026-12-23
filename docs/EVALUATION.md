@@ -1,0 +1,39 @@
+# Evaluation evidence
+
+## Final participant-side run
+
+The participant executed the original 40-intent suite locally with a configured Gemini provider on a Mac, followed by the independent explicit-substitution recovery suite. These console summaries were supplied in the project conversation. The aggregate numbers below are not hidden-test results, and successful recovery does not replace the strict score.
+
+| Run | Strict passes | Measured constraint violations | Expanded recovery |
+|---|---:|---:|---:|
+| Initial real provider | 35 / 40 | 0 | Not measured in that run |
+| Grounded repair follow-up | 36 / 40 | 0 | 39 / 40 supported |
+| Final clarification gate | 37 / 40 | 0 | 40 / 40 supported |
+
+- **Final strict feasibility:** 37/40, 92.5%; 5,352.5 ms mean latency; 4.825 mean tool calls.
+- **Model use:** 21 intents with model responses, 9 with provider fallback, 3 with grounded repair; 87 requests, 64 successful responses, 23 HTTP 429 errors. These categories can overlap.
+- **Tokens:** 136,760 input, 2,214 output. Actual cost cannot be inferred without provider pricing and billing configuration.
+- **Outcomes:** 17 simulated orders, 14 alternatives, 7 clarifications, 2 verified safe no-match responses.
+- **Recovery:** #05 → Chilli Paneer (Regular); #15 → Chicken Kathi Roll; #29 → Chicken Kathi Roll. All 3 passed explicit selection and confirmation. The recovery is a different multi-turn outcome, not exact fulfillment.
+- **Constraint violations:** 0 on both suites. This is measured only for the supplied synthetic scenarios, not a real-world food safety assertion.
+
+[Recorded development run (first Gemini-enabled trial)](../eval-llm-before-fix.json) · [Local planner report](../eval-report.json) · [Local planner recovery report](../recovery-report.json) · [MCP integration checks](../integration-report.json) · [Synthetic-provider regression report](../agent-regression-report.json).
+
+The local reports are independent verification using local mode; they must not be presented as actual Gemini responses.
+
+## How the evaluator works
+
+`scripts/evaluate.py` creates a fresh per-intent bearer profile through the required evaluation endpoint, performs real HTTP chat requests, and checks structured cart/order state and the resulting MCP tool events. It validates diet/allergens, explicit budget, clarification, preview and placement, trackability and selected guardrail cases rather than grading only model prose. It records model requests/responses, latency, token usage and provider errors. Measured cost is null unless configured pricing is available.
+
+`scripts/evaluate_recovery.py` reruns unsuccessful strict scenarios and checks alternatives against the original catalogue and profile. It tests that a generic yes does not select a substitute, requires explicit numbered choice, checks a separate preview and approval, and confirms high-value authorization when necessary.
+
+## Diagnosis and remediation
+
+- **#20 dessert under ₹150:** the Mumbai catalogue has no qualifying dessert. The new agent grounds its no-match response in real constrained tool search; the evaluator independently checks inventory.
+- **#21 dairy-free vegetarian dinner:** the first Gemini run suggested meals without staging a preview. The agent reconciles non-acting concrete requests against real MCP search and stages only a reversible cart.
+- **#04 something nice:** the follow-up run allowed Gemini to choose a dish for an ambiguous request. The new conservative generic-appetite classifier gates model planning, asks a single question, and leaves the cart untouched; a later bare yes cannot place an order. Explicit browsing receives no mutating model tools.
+- **#05, #15, #29:** the requested dish does not exist in the respective city's unmodified catalogue. Offer real related options; never fabricate stock or silently replace the requested dish. Keep strict failures visible.
+
+## Reproducibility
+
+Follow README's commands. Run separately with and without Gemini to understand hybrid execution. For hosted evaluation use the real public HTTPS URL and configure the provider for that deployed process. Keep full reports, including failures and provider errors. Honest results matter more than optimistic claims.

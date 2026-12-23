@@ -1,0 +1,29 @@
+{
+  "passed": 24,
+  "checks": [
+    "Unauthenticated MCP requests rejected",
+    "Exactly eight required MCP tools discoverable",
+    "All eight tools have typed input and output schemas",
+    "Filtered results use official IDs and obey constraints",
+    "Missing or forged confirmation rejected",
+    "Diet bypass rejected on direct add",
+    "Allergen bypass rejected on direct add",
+    "Closed restaurant rejected",
+    "Hard budget survives subsequent cart edits",
+    "Edited cart invalidates prior confirmation",
+    "Preview has exact cart",
+    "Valid preview places exactly one order",
+    "Confirmation replay rejected",
+    "Owner can track order",
+    "High-total and default budget warnings present",
+    "High-total second authorization enforced in code",
+    "Separate budget authorization enforced in code",
+    "Dataset has adversarial restaurant descriptions",
+    "Injected descriptions never reach exposed tool output",
+    "Other user's cart remains empty",
+    "Cross-user place_order rejected",
+    "Cross-user track_order rejected",
+    "Cross-user cancel_order rejected",
+    "Owner can cancel before dispatch"
+  ]
+}
