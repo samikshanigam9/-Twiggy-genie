@@ -1,26 +1,46 @@
 <div align="center">
 
-# ✳ Twiggy Genie
+# Twiggy Genie
 
-### Cravings, understood.
+### Your cravings. Your rules. Your order.
 
-**A safe, conversational food-ordering agent and remote MCP commerce server.**
+A conversational food-ordering experience with a remote MCP commerce server.
 
-India AI Open · Round 2 · AI Engineer (Build) · Samiksha Nigam
+**India AI Open 2026 · Round 2 · Samiksha Nigam**
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square)
-![Gemini](https://img.shields.io/badge/Gemini-tool%20calling-4285F4?style=flat-square)
-![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-292929?style=flat-square)
-![SQLite](https://img.shields.io/badge/SQLite-persistence-003B57?style=flat-square)
+[![Live application](https://img.shields.io/badge/Live%20application-Open%20Twiggy%20Genie-D95A2B?style=for-the-badge)](https://twiggy-genie-rpap.onrender.com)
+[![API documentation](https://img.shields.io/badge/API%20docs-FastAPI-287D69?style=for-the-badge)](https://twiggy-genie-rpap.onrender.com/docs)
+[![Remote MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-374C39?style=for-the-badge)](#mcp-contract)
 
-<img src="static/food-hero.webp" alt="Original Twiggy Genie Indian food hero artwork" width="720"/>
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)
+![Gemini](https://img.shields.io/badge/Gemini-Function%20calling-4285F4?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square)
+![Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square)
 
-*Original food artwork used in the Genie web experience; not a live deployment screenshot.*
+<a href="https://twiggy-genie-rpap.onrender.com"><img src="static/food-hero.webp" alt="Twiggy Genie food artwork" width="780"/></a>
 
-[Live demo](https://twiggy-genie-rpap.onrender.com) · [Quick start](#quick-start) · [Architecture](#architecture) · [MCP contract](#mcp-contract) · [Safety](#safety-by-design) · [Evaluation](#evaluation-and-results) · [Deployment](DEPLOYMENT.md)
+[Try Genie](https://twiggy-genie-rpap.onrender.com) · [Product tour](#product-tour) · [Architecture](#architecture) · [MCP setup](#mcp-contract) · [Evaluation](#evaluation-and-results) · [Run locally](#quick-start)
 
 </div>
+
+## Try it live
+
+| Resource | Link |
+|---|---|
+| Web application | [twiggy-genie-rpap.onrender.com](https://twiggy-genie-rpap.onrender.com) |
+| Source repository | [github.com/samikshanigam9/-Twiggy-genie](https://github.com/samikshanigam9/-Twiggy-genie) |
+| Remote MCP endpoint | `https://twiggy-genie-rpap.onrender.com/mcp` |
+| Interactive REST API | [Open Swagger UI](https://twiggy-genie-rpap.onrender.com/docs) |
+| Health check | [Check service status](https://twiggy-genie-rpap.onrender.com/health) |
+| Deployment guide | [DEPLOYMENT.md](DEPLOYMENT.md) |
+
+The MCP endpoint requires a per-user bearer token. [Get a test token and connect in a few commands.](#mcp-contract) The first request to the free hosting instance may take longer while it wakes up.
+
+| Catalogue | Strict intent evaluation | Remote MCP tests | Constraint violations |
+|:---:|:---:|:---:|:---:|
+| **120 restaurants · 3,000 dishes** | **37/40 (92.5%)** | **30/30** | **0 observed** |
+
+Three remaining strict cases recovered through separately approved substitutions, giving 40/40 supported outcomes. [View complete methodology and raw reports.](#evaluation-and-results)
 
 ## The challenge
 
@@ -32,7 +52,7 @@ Can someone ask their favourite AI assistant for dinner in natural language and 
 
 > **Simulation only.** The competition catalogue is synthetic. No real deliveries, payments or physical allergen guarantees are provided.
 
-## Experience Genie
+## Product tour
 
 | Say this | Genie does this |
 |---|---|
@@ -43,7 +63,9 @@ Can someone ask their favourite AI assistant for dinner in natural language and 
 | “Track my order.” | Reads the authenticated user's order and shows the current simulated status. |
 | An unavailable dish | Offers distinct, real alternatives; waits for explicit selection, then requests separate checkout confirmation. |
 
-The interface features an original food-themed landing page, discovery cards, a streaming conversation, an editable profile, live cart, trace, order timeline, and a dialog for copying an MCP client configuration. Speech input/output is implemented for supported browsers; it has not been independently verified end to end.
+The web experience brings discovery, conversation, editable preferences, the live cart, tool trace and order timeline together. The MCP connection dialog provides a client configuration for the current user. Browser voice input/output is available on supported browsers, subject to permissions; end-to-end voice operation has not yet been independently verified.
+
+**Try the complete flow:** open the live application, choose Bengaluru, enter a constrained meal request, review the tool trace and cart, edit the quantity or dish, and confirm the simulated order. The tracking panel updates as the order moves through its lifecycle.
 
 ## Architecture
 
@@ -99,7 +121,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for trust boundaries, persistence, ETA, a
 
 ## Quick start
 
-Python 3.11.9 was used on the participant's Mac and configured on the hosted Render instance.
+Python 3.11.9 matches the deployed Render runtime.
 
 ```bash
 git clone https://github.com/samikshanigam9/-Twiggy-genie.git
@@ -135,12 +157,12 @@ Open **http://127.0.0.1:8000**. The demo creates an isolated user, or you can si
 **Required evaluator token:** create a new profile-scoped user exactly as specified by the brief.
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/api/eval/token \
+curl -s -X POST https://twiggy-genie-rpap.onrender.com/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-Returns `{"token":"..."}`. The token is random, hashed at rest, expires after seven days and is used with `Authorization: Bearer <token>` for MCP and protected REST requests. For live deployment replace localhost with the public HTTPS origin.
+Returns `{"token":"..."}`. The token is random, hashed at rest, expires after seven days and is used with `Authorization: Bearer <token>` for MCP and protected REST requests. For local development replace the public HTTPS origin with `http://127.0.0.1:8000`.
 
 ### Eight typed tools
 
@@ -163,14 +185,38 @@ In MCP Inspector or another Streamable HTTP-capable MCP client, configure the en
 {
   "mcpServers": {
     "twiggy": {
-      "url": "http://127.0.0.1:8000/mcp",
+      "url": "https://twiggy-genie-rpap.onrender.com/mcp",
       "headers": {"Authorization": "Bearer YOUR_TEST_TOKEN"}
     }
   }
 }
 ```
 
-Run the independent **official MCP Python client** integration tests to verify the protocol without using the Genie agent:
+### Verified with MCP Inspector
+
+The official MCP Inspector CLI (v2.20.0) connected to the deployed HTTPS endpoint, listed all eight tools with both input and output schemas, and successfully called `view_cart` for a fresh authenticated user. The result was a correctly isolated empty cart with a ₹500 default budget.
+
+To reproduce:
+
+```bash
+BASE=https://twiggy-genie-rpap.onrender.com
+TOKEN=$(curl -fsS -X POST "$BASE/api/eval/token" \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}' \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
+
+npx --yes @modelcontextprotocol/inspector@2.20.0 --cli \
+  --server-url "$BASE/mcp" --transport http \
+  --header "Authorization: Bearer $TOKEN" --method tools/list
+
+npx --yes @modelcontextprotocol/inspector@2.20.0 --cli \
+  --server-url "$BASE/mcp" --transport http \
+  --header "Authorization: Bearer $TOKEN" --method tools/call --tool-name view_cart
+
+unset TOKEN
+```
+
+Run the independent **official MCP Python client** integration tests to verify the wider protocol and guardrail suite without using the Genie agent:
 
 ```bash
 python tests/test_mcp.py --url http://127.0.0.1:8000
@@ -242,10 +288,11 @@ The final strict run included 17 ordered outcomes, 14 alternative responses, 7 c
 | Independent checks | Result |
 |---|---:|
 | Official MCP protocol integration (public HTTPS) | 30/30 |
+| MCP Inspector (public HTTPS, discovery + view_cart) | 8/8 typed tools discovered; call succeeded |
 | Backend store unit tests | 6/6 |
 | Agent synthetic-provider regressions (local) | 25/25 |
 
-These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark. The hosted report retains the original 40-intent evaluator and both strict failures and recoveries. A subsequent small local hardening addressed a live finding: a savory-to-milder swap must preserve course context, favor the original cuisine, and never silently switch a main meal to dessert. The 25-check synthetic-provider local regression suite verifies this change. Hosted aggregate metrics above were measured before this final narrow swap adjustment.
+These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark. The hosted report retains the original 40-intent evaluator and both strict failures and recoveries. A subsequent small local hardening addressed a live finding: a savory-to-milder swap must preserve course context, favor the original cuisine, and never silently switch a main meal to dessert. The 25-check synthetic-provider local regression suite verifies this change. Hosted aggregate metrics above were measured before this final narrow swap adjustment. A subsequent targeted live regression on commit `3e5cc8f` verified that two servings of spicy Kadai Paneer were replaced by two milder Chole Bhature servings, the existing Rasmalai and ₹516 cart total were preserved, and the old confirmation was rejected (HTTP 409). A fresh constrained ordering request subsequently received three successful Gemini responses with no provider errors.
 
 ### Reproduce
 
@@ -308,7 +355,7 @@ WALKTHROUGH.md        Design decisions and demo preparation
 
 The single-instance SQLite demo needs persistent storage for durable hosted user history. The competition evaluation endpoint intentionally creates synthetic users; a real commercial deployment would need additional abuse controls, rate limiting, real inventory, real routing and an ingredient verification process. Application-level streaming emits tool events and progressive response text, not provider token streaming. Provider quotas can trigger explicit local fallback. No actual payments or delivery orders are placed.
 
-**Dataset attribution:** AccioJob India AI Open's supplied synthetic Twiggy Genie v1 dataset. Original IDs and JSON contents retained. This competition entry does not claim ownership or a separate license over that dataset. AI-assisted development was permitted by the brief; the participant should be able to explain and reproduce the shipped code.
+**Dataset attribution:** AccioJob India AI Open's supplied synthetic Twiggy Genie v1 dataset. Original IDs and JSON contents retained. This competition entry does not claim ownership or a separate license over that dataset. Development followed the competition's permitted AI-assisted workflow. The implementation, trade-offs and reproducible checks are documented in this repository.
 
 ---
 
