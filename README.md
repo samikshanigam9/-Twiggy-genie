@@ -6,7 +6,7 @@
 
 A conversational food-ordering experience with a remote MCP commerce server.
 
-**India AI Open 2026 · Round 2 · Samiksha Nigam**
+
 
 [![Live application](https://img.shields.io/badge/Live%20application-Open%20Twiggy%20Genie-D95A2B?style=for-the-badge)](https://twiggy-genie-rpap.onrender.com)
 [![API documentation](https://img.shields.io/badge/API%20docs-FastAPI-287D69?style=for-the-badge)](https://twiggy-genie-rpap.onrender.com/docs)
