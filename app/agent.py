@@ -246,12 +246,16 @@ async def swap_for_milder(tools,state,text,p,current):
     remaining=(cap-other_total)//old["quantity"]
     if remaining<1:return "There is no budget remaining for a substitute. Which cart item would you like to change?","clarification",current,None
     args={"max_spice":maximum,"max_price":remaining,"limit":100}
-    data=await tools.call("search_restaurants",args)
-    # Generic swaps should select a different recipe, not rename a portion variant.
+    # Preserve the meal context: a savory main should not silently become dessert.
+    # Prefer the original cuisine; broaden only to the same sweet/savory course.
     recipe=lambda name:re.sub(r" \([^)]*\)","",name).lower()
-    choices=[d for d in data["dishes"] if recipe(d["name"])!=recipe(old["name"]) and d["spice_level"]<old["spice_level"]]
-    if "paneer" in words:choices=[d for d in choices if "paneer" not in d["name"].lower()]
-    if not choices:return "I couldn't find a less-spicy substitute that fits your restrictions and budget. Would you like another dish?","clarification",current,None
+    def candidates(data):
+        choices=[d for d in data["dishes"] if recipe(d["name"])!=recipe(old["name"]) and d["spice_level"]<old["spice_level"] and (d["cuisine"]=="Desserts")== (old["cuisine"]=="Desserts")]
+        if "paneer" in words:choices=[d for d in choices if "paneer" not in d["name"].lower()]
+        return choices
+    choices=candidates(await tools.call("search_restaurants",dict(args,cuisine=old["cuisine"])))
+    if not choices:choices=candidates(await tools.call("search_restaurants",args))
+    if not choices:return "I couldn't find a less-spicy substitute in the same meal category that fits your restrictions and budget. Would you like another dish?","clarification",current,None
     selected=min(choices,key=lambda d:meal_rank(d,text))
     await tools.call("add_to_cart",{"dish_id":selected["id"],"operation":"swap","replace_dish_id":old["id"]})
     c["query"]=recipe(selected["name"]);c["cuisine"]=selected["cuisine"]

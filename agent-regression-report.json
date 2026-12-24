@@ -1,5 +1,5 @@
 {
-  "passed": 24,
+  "passed": 25,
   "checks": [
     "Vague request needs clarification: something nice",
     "Bare yes after clarification cannot order: something nice",
@@ -21,6 +21,7 @@
     "Relative spice swap uses current cart, no conflicting stale hot preference",
     "Atomic swap preserves other servings and total quantity",
     "Replacement strictly milder and preserves all hard constraints",
+    "Savory spice swap does not replace the main with dessert",
     "Relative swap invalidates original checkout confirmation",
     "Explicit browse cannot mutate via model tool calls",
     "429 is surfaced and never counted as successful model call",

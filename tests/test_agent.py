@@ -107,6 +107,7 @@ def main():
                 check("Atomic swap preserves other servings and total quantity",paneer["id"] not in lines and other["id"] in lines and lines[other["id"]]["quantity"]>=1 and sum(i["quantity"] for i in lines.values())==3)
                 replacement=[i for i in lines.values() if i["id"]!=other["id"] or i["quantity"]>1]
                 check("Replacement strictly milder and preserves all hard constraints",len(replacement)==1 and replacement[0]["spice_level"]<paneer["spice_level"] and all(i["veg_type"]=="veg" and "peanut" not in i["allergens"] for i in lines.values()) and a["cart"]["total"]<=600)
+                check("Savory spice swap does not replace the main with dessert",replacement[0]["cuisine"]!="Desserts")
                 stale=client.post("/api/order/place",headers=h,json={"confirmation_id":old_preview["confirmation_id"]})
                 check("Relative swap invalidates original checkout confirmation",stale.status_code==409)
                 # Force the stub to request add_to_cart during an explicit browsing turn.

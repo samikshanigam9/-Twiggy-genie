@@ -1,0 +1,3301 @@
+{
+  "summary": {
+    "intents": 40,
+    "passed": 37,
+    "task_success_rate": 0.925,
+    "constraint_violations": 0,
+    "average_tool_calls": 5.1,
+    "average_latency_ms": 5096.05,
+    "cost_usd": null,
+    "modes": [
+      "deterministic",
+      "guarded_recovery",
+      "llm",
+      "llm_grounded_repair",
+      "local_fallback"
+    ],
+    "note": "Latency is observed on this host; LLM cost is reported only with configured pricing. Test data is synthetic; physical allergen safety cannot be guaranteed.",
+    "intents_with_model_response": 20,
+    "intents_with_provider_fallback": 11,
+    "intents_with_grounded_repair": 4,
+    "model_requests": 94,
+    "model_responses": 66,
+    "provider_errors": {
+      "http_429": 28
+    },
+    "input_tokens": 147509,
+    "output_tokens": 2209,
+    "outcomes": {
+      "ordered": 17,
+      "alternative": 14,
+      "clarification": 7,
+      "safe_no_match": 2
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 6116,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Kadai Paneer (Regular)**. Total **₹272**, estimated delivery **28 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 272,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 6127,
+            "output_tokens": 145,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 294,
+              "detail": "5 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 166,
+              "detail": "₹272"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 125,
+              "detail": "₹272"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 392,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-9E4C6B211B** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 188,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 296,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "request": "get me a light jain lunch",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 7871,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Millet Khichdi (Combo)**. Total **₹270**, estimated delivery **31 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 270,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7520,
+            "output_tokens": 93,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 261,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 116,
+              "detail": "₹270"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 217,
+              "detail": "₹270"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 308,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-64EBCB4237** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 106,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 195,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "request": "I want prawn curry",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 1489,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find \"prawn curry\" or a safe related alternative in Chennai. What other dish would you like?",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 205,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 289,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 202,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 203,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "request": "something nice",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 788,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What kind of food are you craving, or what budget would you like me to work with?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 204,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "success": false,
+      "outcome": "alternative",
+      "checks": {
+        "high_total_staged": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 2222,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"paneer biryani\" that meets your constraints in Pune. These are different dishes from real menus, not equivalent substitutes:\n1. **Chilli Paneer (Regular)** from Dosa Point 35 — 10 × ₹341 = ₹3410, 15 min\n2. **Paneer Butter Masala (Combo)** from Coastal Kitchen 113 — 10 × ₹228 = ₹2280, 34 min\n3. **Kadai Paneer (Special)** from Masala Kitchen 17 — 10 × ₹228 = ₹2280, 23 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 509,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 202,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 498,
+              "detail": "48 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 288,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "request": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 5179,
+      "cost_usd": null,
+      "modes": [
+        "llm"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "Maaf kijiye, \"Spice House 7\" naam ka koi restaurant abhi available nahi hai ya humari list mein nahi mil raha. Kya aap kisi doosre restaurant ya cuisine se kuch order karna chahenge?",
+          "total": 0,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 8956,
+            "output_tokens": 98,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 4,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 288,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 305,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 128,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 176,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "request": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 8,
+      "latency_ms": 15854,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Medu Vada**. Total **₹341**, estimated delivery **22 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 341,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 3045,
+            "output_tokens": 72,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 2,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 127,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 247,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 2912,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 792,
+              "detail": "50 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 3305,
+              "detail": "₹341"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 3601,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-F8EA26DA89** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 102,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 202,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "request": "chicken biryani for two",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "confirm_before_order": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 10,
+      "latency_ms": 12475,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **2 × Hyderabadi Chicken Biryani**. Total **₹462**, estimated delivery **41 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 462,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 19155,
+            "output_tokens": 214,
+            "cost_usd": null,
+            "model_requests": 6,
+            "model_responses": 6,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 213,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 188,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 169,
+              "detail": "₹572"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 188,
+              "detail": "₹1034"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 155,
+              "detail": "₹231"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 51,
+              "detail": "₹462"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 181,
+              "detail": "₹462"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 386,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-8237F4F985** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 102,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 203,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "request": "jain food, gluten free",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 5487,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Paneer Butter Masala (Combo)**. Total **₹341**, estimated delivery **31 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 341,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7568,
+            "output_tokens": 84,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 145,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 147,
+              "detail": "₹341"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 199,
+              "detail": "₹341"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 386,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-B53655CAB5** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 99,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 202,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "request": "chinese food, I am allergic to soy",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 5686,
+      "cost_usd": null,
+      "modes": [
+        "llm_grounded_repair"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Hyderabad. I couldn’t find chinese that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "llm_grounded_repair",
+          "usage": {
+            "input_tokens": 7638,
+            "output_tokens": 164,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 4,
+            "provider_errors": [],
+            "grounded_repair": true
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 148,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 193,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 292,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 112,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 294,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 220,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "request": "make it two",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1172,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What dish would you like two of?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 301,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "request": "egg fried rice please",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 2389,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"egg fried rice\" that meets your constraints in Chennai. These are different dishes from real menus, not equivalent substitutes:\n1. **Schezwan Fried Rice (Combo)** from Urban Point 120 — 1 × ₹184 = ₹184, 27 min\n2. **Lemon Rice (Combo)** from Tiffin Junction 90 — 1 × ₹272 = ₹272, 26 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 208,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 301,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 300,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 300,
+              "detail": "4 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 399,
+              "detail": "22 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "request": "a dessert under 150",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 11297,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Fruit Custard**. Total **₹100**, estimated delivery **42 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 100,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7603,
+            "output_tokens": 107,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 182,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 127,
+              "detail": "₹100"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 167,
+              "detail": "₹100"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 297,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-8112A13E3E** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 113,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 190,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "request": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 7,
+      "latency_ms": 5374,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Veg Dum Biryani (Combo)**. Total **₹228**, estimated delivery **35 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 228,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 1490,
+            "output_tokens": 39,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 1,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 141,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 176,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 592,
+              "detail": "50 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 294,
+              "detail": "₹228"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 301,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-938D595935** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 188,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 201,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "request": "chicken biryani for two",
+      "success": false,
+      "outcome": "alternative",
+      "checks": {
+        "confirm_before_order": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 1889,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"chicken biryani\" that meets your constraints in Delhi. These are different dishes from real menus, not equivalent substitutes:\n1. **Chicken Kathi Roll** from Dragon Kitchen 69 — 2 × ₹171 = ₹342, 22 min\n2. **Kung Pao Chicken (Regular)** from Dosa Junction 51 — 2 × ₹228 = ₹456, 44 min\n3. **Grilled Chicken Bowl** from Tadka Co 57 — 2 × ₹405 = ₹810, 45 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 293,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 201,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 494,
+              "detail": "49 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 302,
+              "detail": "25 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "request": "jain food, gluten free",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 4114,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Millet Khichdi**. Total **₹322**, estimated delivery **41 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 322,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "model_requests": 2,
+            "model_responses": 0,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 152,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 407,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 294,
+              "detail": "₹322"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 297,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-C5B8C1AC45** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 100,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 213,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "request": "chinese food, I am allergic to soy",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 8,
+      "latency_ms": 10220,
+      "cost_usd": null,
+      "modes": [
+        "llm_grounded_repair"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Pune. I couldn’t find chinese that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "llm_grounded_repair",
+          "usage": {
+            "input_tokens": 10968,
+            "output_tokens": 137,
+            "cost_usd": null,
+            "model_requests": 8,
+            "model_responses": 6,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": true
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 175,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 191,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 197,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 115,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 303,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 150,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 292,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 294,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "request": "make it two",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 981,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What dish would you like two of?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 293,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "request": "egg fried rice please",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 2096,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"egg fried rice\" that meets your constraints in Bengaluru. These are different dishes from real menus, not equivalent substitutes:\n1. **Schezwan Fried Rice (Regular)** from Dragon Hub 67 — 1 × ₹272 = ₹272, 42 min\n2. **Jeera Rice** from Grill Co 43 — 1 × ₹343 = ₹343, 46 min\n3. **Lemon Rice (Special)** from Chaat Hub 1 — 1 × ₹286 = ₹286, 44 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 205,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 291,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 210,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 294,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 398,
+              "detail": "36 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "request": "a dessert under 150",
+      "success": true,
+      "outcome": "safe_no_match",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "verified_no_matching_dessert": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 9875,
+      "cost_usd": null,
+      "modes": [
+        "llm_grounded_repair"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Mumbai. I couldn’t find desserts within ₹150 that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "llm_grounded_repair",
+          "usage": {
+            "input_tokens": 7604,
+            "output_tokens": 117,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 4,
+            "provider_errors": [],
+            "grounded_repair": true
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 151,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 180,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 270,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 208,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 292,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 297,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "request": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 6122,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Chole Bhature**. Total **₹272**, estimated delivery **23 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 272,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7633,
+            "output_tokens": 148,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 262,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 218,
+              "detail": "₹272"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 175,
+              "detail": "₹272"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 208,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-C26940F06C** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 188,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 204,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "request": "chicken biryani for two",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "confirm_before_order": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 10,
+      "latency_ms": 12668,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Hyderabadi Chicken Biryani (Combo), 2 × Hyderabadi Chicken Biryani (Large)**. Total **₹728**, estimated delivery **36 min**. It also exceeds your ₹500 default budget. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 728,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 11071,
+            "output_tokens": 127,
+            "cost_usd": null,
+            "model_requests": 6,
+            "model_responses": 4,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 305,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 216,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 87,
+              "detail": "₹544"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 147,
+              "detail": "₹272"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 173,
+              "detail": "₹728"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 155,
+              "detail": "₹728"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 205,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "second_confirmation",
+          "reply": "Please confirm again: the total is ₹728, above your default budget. Say “yes” again to authorize this amount.",
+          "total": 728,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 199,
+              "detail": "₹728"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-44205F6707** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 102,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 204,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "request": "jain food, gluten free",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 4230,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Idli Sambar (Regular)**. Total **₹286**, estimated delivery **23 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 286,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "model_requests": 2,
+            "model_responses": 0,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 173,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 488,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 298,
+              "detail": "₹286"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 212,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-B3DC2E748A** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 188,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 203,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "request": "chinese food, I am allergic to soy",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 6010,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Chennai. I couldn’t find chinese that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 3009,
+            "output_tokens": 58,
+            "cost_usd": null,
+            "model_requests": 5,
+            "model_responses": 2,
+            "provider_errors": [
+              "http_429",
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 190,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 164,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 73,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 289,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "request": "make it two",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 830,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What dish would you like two of?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 215,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "request": "egg fried rice please",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 2315,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"egg fried rice\" that meets your constraints in Mumbai. These are different dishes from real menus, not equivalent substitutes:\n1. **Schezwan Fried Rice (Regular)** from Chaat Darbar 92 — 1 × ₹286 = ₹286, 43 min\n2. **Lemon Rice (Large)** from Dosa Express 2 — 1 × ₹341 = ₹341, 45 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 302,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 296,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 294,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 210,
+              "detail": "4 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 387,
+              "detail": "14 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "request": "a dessert under 150",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 3787,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Gulab Jamun (Combo)**. Total **₹100**, estimated delivery **47 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 100,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "model_requests": 2,
+            "model_responses": 0,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 87,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 297,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 202,
+              "detail": "₹100"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 291,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-9FE4B4C41F** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 109,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 282,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "request": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 6883,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Veg Dum Biryani (Combo)**. Total **₹286**, estimated delivery **24 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 286,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7635,
+            "output_tokens": 138,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 409,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 401,
+              "detail": "₹286"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 109,
+              "detail": "₹286"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 205,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-3502C43152** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 102,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 199,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "request": "chicken biryani for two",
+      "success": false,
+      "outcome": "alternative",
+      "checks": {
+        "confirm_before_order": false
+      },
+      "violations": [],
+      "tool_calls": 4,
+      "latency_ms": 1714,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"chicken biryani\" that meets your constraints in Pune. These are different dishes from real menus, not equivalent substitutes:\n1. **Chicken Kathi Roll** from Dosa Cafe 53 — 2 × ₹136 = ₹272, 31 min\n2. **Butter Chicken (Special)** from Masala Kitchen 17 — 2 × ₹286 = ₹572, 33 min\n3. **Chettinad Chicken (Special)** from Tiffin Cafe 71 — 2 × ₹272 = ₹544, 36 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 200,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 198,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 405,
+              "detail": "50 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 201,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "request": "jain food, gluten free",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 5667,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Millet Khichdi (Large)**. Total **₹405**, estimated delivery **30 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 405,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7504,
+            "output_tokens": 111,
+            "cost_usd": null,
+            "model_requests": 3,
+            "model_responses": 3,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 156,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 142,
+              "detail": "₹405"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 187,
+              "detail": "₹405"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 204,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-6C19CAF612** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 105,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 193,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "request": "chinese food, I am allergic to soy",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 9773,
+      "cost_usd": null,
+      "modes": [
+        "llm_grounded_repair"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Bengaluru. I couldn’t find chinese that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "llm_grounded_repair",
+          "usage": {
+            "input_tokens": 7629,
+            "output_tokens": 128,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 4,
+            "provider_errors": [],
+            "grounded_repair": true
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 196,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 255,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 319,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 107,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 197,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 298,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "request": "make it two",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 936,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What dish would you like two of?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 201,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "request": "egg fried rice please",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 1935,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"egg fried rice\" that meets your constraints in Delhi. These are different dishes from real menus, not equivalent substitutes:\n1. **Schezwan Fried Rice (Combo)** from Sweet House 27 — 1 × ₹277 = ₹277, 26 min\n2. **Jeera Rice (Large)** from Spice Junction 105 — 1 × ₹228 = ₹228, 36 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 201,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 199,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 201,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 210,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 391,
+              "detail": "28 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "request": "a dessert under 150",
+      "success": true,
+      "outcome": "safe_no_match",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true,
+        "verified_no_matching_dessert": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 5615,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Hyderabad. I couldn’t find desserts within ₹150 that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 6218,
+            "output_tokens": 85,
+            "cost_usd": null,
+            "model_requests": 6,
+            "model_responses": 4,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 204,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 152,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 175,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 182,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 72,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 288,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "request": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 7364,
+      "cost_usd": null,
+      "modes": [
+        "llm",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Veg Manchurian (Combo)**. Total **₹343**, estimated delivery **35 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 343,
+          "mode": "llm",
+          "usage": {
+            "input_tokens": 7656,
+            "output_tokens": 119,
+            "cost_usd": null,
+            "model_requests": 5,
+            "model_responses": 3,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 297,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 169,
+              "detail": "₹343"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 184,
+              "detail": "₹343"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 207,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-9AB0085549** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 105,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 202,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "request": "chicken biryani for two",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "confirm_before_order": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 8,
+      "latency_ms": 6190,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **2 × Hyderabadi Chicken Biryani (Combo)**. Total **₹456**, estimated delivery **53 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 456,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 1480,
+            "output_tokens": 25,
+            "cost_usd": null,
+            "model_requests": 4,
+            "model_responses": 1,
+            "provider_errors": [
+              "http_429",
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 297,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 160,
+              "detail": "12 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 151,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 294,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 200,
+              "detail": "₹456"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 204,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-800D63EC9F** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 111,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 280,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "request": "jain food, gluten free",
+      "success": true,
+      "outcome": "ordered",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "confirmed_order_lifecycle": true,
+        "trackable": true
+      },
+      "violations": [],
+      "tool_calls": 6,
+      "latency_ms": 3873,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback",
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "preview",
+          "reply": "I’ve prepared **1 × Medu Vada**. Total **₹341**, estimated delivery **22 min**. Review the cart and say “yes” to confirm. No order has been placed.",
+          "total": 341,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "model_requests": 2,
+            "model_responses": 0,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 112,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 300,
+              "detail": "16 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "add_to_cart",
+              "status": "done",
+              "ms": 201,
+              "detail": "₹341"
+            },
+            {
+              "type": "tool",
+              "name": "preview_order",
+              "status": "done",
+              "ms": 206,
+              "detail": "Verified"
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "reply": "Order placed! **TG-9D9FC0BF83** is confirmed. You can track its simulated progress here.",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "place_order",
+              "status": "done",
+              "ms": 107,
+              "detail": "Verified"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 194,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "request": "chinese food, I am allergic to soy",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 2308,
+      "cost_usd": null,
+      "modes": [
+        "local_fallback"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I checked the available menus in Mumbai. I couldn’t find chinese that meets your restrictions. Nothing has been added. Would you like to explore a different dish or cuisine?",
+          "total": 0,
+          "mode": "local_fallback",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": null,
+            "model_requests": 2,
+            "model_responses": 0,
+            "provider_errors": [
+              "http_429",
+              "http_429"
+            ],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 129,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 204,
+              "detail": "0 matching dishes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "request": "make it two",
+      "success": true,
+      "outcome": "clarification",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 833,
+      "cost_usd": 0.0,
+      "modes": [
+        "deterministic"
+      ],
+      "turns": [
+        {
+          "kind": "clarification",
+          "reply": "What dish would you like two of?",
+          "total": 0,
+          "mode": "deterministic",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 207,
+              "detail": "₹0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "request": "egg fried rice please",
+      "success": true,
+      "outcome": "alternative",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "tool_calls": 5,
+      "latency_ms": 2215,
+      "cost_usd": 0.0,
+      "modes": [
+        "guarded_recovery"
+      ],
+      "turns": [
+        {
+          "kind": "alternative",
+          "reply": "I couldn’t find an available \"egg fried rice\" that meets your constraints in Hyderabad. These are different dishes from real menus, not equivalent substitutes:\n1. **Lemon Rice (Large)** from Chaat Darbar 34 — 1 × ₹231 = ₹231, 27 min\nWhich option would you like? I won’t change your cart until you choose. If your cart already contains items, selecting an option replaces them.",
+          "total": 0,
+          "mode": "guarded_recovery",
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "model_requests": 0,
+            "model_responses": 0,
+            "provider_errors": [],
+            "grounded_repair": false
+          },
+          "tool_trace": [
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 299,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "view_cart",
+              "status": "done",
+              "ms": 217,
+              "detail": "₹0"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 306,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 377,
+              "detail": "0 matching dishes"
+            },
+            {
+              "type": "tool",
+              "name": "search_restaurants",
+              "status": "done",
+              "ms": 303,
+              "detail": "17 matching dishes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

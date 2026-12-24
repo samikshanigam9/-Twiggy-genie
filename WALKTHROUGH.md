@@ -66,3 +66,8 @@ The second real Gemini-enabled run was 36/40 strict plus 3/3 consent-based recov
 ### Final pre-deployment hardening
 
 The relative-spice swap now supersedes the older taste preference without relaxing hard safety constraints. It preserves quantity and other cart lines, and a stale preview cannot authorize the revised cart. The official-client integration checks passed 30/30, store tests 6/6 and synthetic-provider agent regressions 24/24. The local planner still scored 37/40 strict and 3/3 recovery. These are local test results, not a new live Gemini run.
+
+
+### Hosted verification and follow-up quality improvement
+
+The public service was tested at commit `667d782`: 30/30 official MCP SDK checks, 37/40 strict intents plus 3/3 explicit recovery, zero measured violations, mean latency 5,096.05 ms and 5.1 tool calls. 66/94 provider requests succeeded (28 rate limits); no model-success inflation. The final local follow-up preserves sweet/savory meal category when replacing a dish for less spice, and the synthetic-provider checks now pass 25/25. Explain that raw hosted metrics predate this narrow improvement and verify it live after redeploy.

@@ -59,10 +59,11 @@ python scripts/evaluate_recovery.py --url https://YOUR_SERVICE --baseline eval-l
 
 Update README with actual measured live LLM report, rerun browser/voice checks, inspect failure details. Never substitute local-mode figures for real LLM numbers. Put screenshots and the architecture document in the repo. Copy your public repo and live URL into the Round 2 portal. Deadline: Dec 27, 11:59 PM IST per latest dashboard. Aim earlier to allow walkthrough.
 
-## Remaining release blockers
+## Release verification
 
-- Obtain your own provider API key and verify actual LLM tool calls in your model/account.
-- Deploy to an actual public HTTPS host, test MCP from the live link, configure PUBLIC_URL.
+- Public demo: https://twiggy-genie-rpap.onrender.com; MCP endpoint: https://twiggy-genie-rpap.onrender.com/mcp.
+- Gemini and remote MCP verified after correcting the deployment URL and the Gemini base URL; the hosted 30 MCP integration checks and 40 sample intents are recorded in docs/EVALUATION.md.
+- Keep the final deployment active and retest any subsequent code change.
 - Run a full browser smoke test and check desktop/mobile interactions, speech support and all controls.
-- Re-run official sample intents in LLM mode, evaluate missing inventory outcomes, and record results honestly.
+- Confirm the latest deployed commit and rerun relevant cases after changes; the existing live report records honest strict, recovery and provider-fallback outcomes.
 - Review all source and make sure you can reproduce the walkthrough on your laptop. Do not claim a feature that hasn't been verified.

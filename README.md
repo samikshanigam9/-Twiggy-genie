@@ -18,7 +18,7 @@ India AI Open · Round 2 · AI Engineer (Build) · Samiksha Nigam
 
 *Original food artwork used in the Genie web experience; not a live deployment screenshot.*
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [MCP contract](#mcp-contract) · [Safety](#safety-by-design) · [Evaluation](#evaluation-and-results) · [Deployment](DEPLOYMENT.md)
+[Live demo](https://twiggy-genie-rpap.onrender.com) · [Quick start](#quick-start) · [Architecture](#architecture) · [MCP contract](#mcp-contract) · [Safety](#safety-by-design) · [Evaluation](#evaluation-and-results) · [Deployment](DEPLOYMENT.md)
 
 </div>
 
@@ -99,7 +99,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for trust boundaries, persistence, ETA, a
 
 ## Quick start
 
-Python 3.11.9 was used on the participant's Mac; the hosted Python configuration uses 3.12.16.
+Python 3.11.9 was used on the participant's Mac and configured on the hosted Render instance.
 
 ```bash
 git clone https://github.com/samikshanigam9/-Twiggy-genie.git
@@ -210,22 +210,24 @@ stateDiagram-v2
 
 > **37/40 strict sample passes (92.5%) + 3/3 explicitly approved substitution recoveries = 40/40 supported outcomes. Zero measured constraint violations.** This is not a 100% exact-match score, nor the organizers' hidden-test score.
 
-| Metric | Final participant-side Gemini-enabled run |
+| Metric | Actual hosted run (24 Dec 2026) |
 |---|---:|
 | Sample intents tested | 40 |
 | Strict success | **37 / 40 (92.5%)** |
 | Consent-based recovery | **3 / 3** |
 | Combined supported outcomes | **40 / 40** |
 | Measured constraint violations | **0** |
-| Mean latency | **5,352.5 ms** |
-| Mean tool calls | **4.825** |
-| Intents with actual model responses | 21 |
-| Intents with provider fallback | 9 |
-| Intents with grounded repair | 3 |
-| Provider requests / responses | 87 / 64 |
-| Provider HTTP 429 responses | 23 |
-| Input / output tokens | 136,760 / 2,214 |
-| API cost | Unknown (pricing not configured) |
+| Mean latency | **5,096.05 ms** |
+| Mean tool calls | **5.1** |
+| Intents with actual model responses | 20 |
+| Intents with provider fallback | 11 |
+| Intents with grounded repair | 4 |
+| Provider requests / responses | 94 / 66 |
+| Provider HTTP 429 responses | 28 |
+| Input / output tokens | 147,509 / 2,209 |
+| Estimated standard paid-tier model cost | **$0.0497752** (observed token counts; not an actual billed charge) |
+
+**Evidence:** [Hosted intent report](docs/eval-live-report.json) · [Hosted recovery report](docs/recovery-live-report.json) · [Hosted official MCP integration report](docs/mcp-live-report.json). The hosted runs exercised commit `667d782` on [Render](https://twiggy-genie-rpap.onrender.com). Cost estimate uses [Google's Gemini 3.5 Flash-Lite standard pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite): $0.30 / million reported input tokens and $2.50 / million reported output tokens. Exact billing (including any unreported thinking tokens, caching or free tier) is unknown; the raw report retains `cost_usd: null` because runtime pricing was not configured.
 
 ```mermaid
 xychart-beta
@@ -239,11 +241,11 @@ The final strict run included 17 ordered outcomes, 14 alternative responses, 7 c
 
 | Independent checks | Result |
 |---|---:|
-| Official MCP protocol integration | 30/30 |
+| Official MCP protocol integration (public HTTPS) | 30/30 |
 | Backend store unit tests | 6/6 |
-| Agent synthetic-provider regressions | 24/24 |
+| Agent synthetic-provider regressions (local) | 25/25 |
 
-These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark. The latest local hardening run retained the 37/40 strict sample result and all three explicit recoveries, with zero measured violations; the participant-side Gemini metrics above predate the final swap hardening. A live hosted rerun is still required.
+These test suites have different scopes. The synthetic provider regression suite is not a Gemini benchmark. The hosted report retains the original 40-intent evaluator and both strict failures and recoveries. A subsequent small local hardening addressed a live finding: a savory-to-milder swap must preserve course context, favor the original cuisine, and never silently switch a main meal to dessert. The 25-check synthetic-provider local regression suite verifies this change. Hosted aggregate metrics above were measured before this final narrow swap adjustment.
 
 ### Reproduce
 
@@ -302,7 +304,7 @@ WALKTHROUGH.md        Design decisions and demo preparation
 
 ## Deployment status and limitations
 
-The application has been tested on localhost; the public repository itself is **not** the live app. See [DEPLOYMENT.md](DEPLOYMENT.md) for the HTTPS deployment and verification steps. The live URL will be added after it is successfully tested.
+**Live demo:** https://twiggy-genie-rpap.onrender.com · **MCP:** https://twiggy-genie-rpap.onrender.com/mcp · **API docs:** https://twiggy-genie-rpap.onrender.com/docs. Public HTTPS health, authenticated MCP negotiation, all 30 official SDK integration checks, signup/login/profile, guarded checkout, and the full 40-intent evaluation were verified against commit `667d782`. See [DEPLOYMENT.md](DEPLOYMENT.md). Render free instances may sleep or lose ephemeral SQLite data after restart. Browser voice permission/operation has not been independently verified.
 
 The single-instance SQLite demo needs persistent storage for durable hosted user history. The competition evaluation endpoint intentionally creates synthetic users; a real commercial deployment would need additional abuse controls, rate limiting, real inventory, real routing and an ingredient verification process. Application-level streaming emits tool events and progressive response text, not provider token streaming. Provider quotas can trigger explicit local fallback. No actual payments or delivery orders are placed.
 

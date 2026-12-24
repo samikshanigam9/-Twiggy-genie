@@ -36,7 +36,19 @@ The local reports are independent verification using local mode; they must not b
 
 ## Pre-deployment regression verification
 
-After the final participant-side report, the relative-spice swap and direct diet filter were hardened. The local-mode sample run retained 37/40 strict and 3/3 explicit recovery, with zero measured violations. Official MCP SDK integration checks passed 30/30, backend unit tests 6/6 and synthetic-provider agent checks 24/24, including atomic multi-line swaps and stale confirmations. Neither the supplied dataset nor the evaluation criteria were changed for this hardening. The hosted Gemini evaluation must be rerun separately.
+After the final participant-side report, the relative-spice swap and direct diet filter were hardened. The local-mode sample run retained 37/40 strict and 3/3 explicit recovery, with zero measured violations. Official MCP SDK integration checks passed 30/30, backend unit tests 6/6 and synthetic-provider agent checks 24/24, including atomic multi-line swaps and stale confirmations. Neither the supplied dataset nor the evaluation criteria were changed for this hardening. The hosted Gemini evaluation was subsequently performed as documented below.
+
+## Hosted verification — 24 December 2026
+
+Public HTTPS deployment: https://twiggy-genie-rpap.onrender.com (commit `667d782`). Tests used fresh synthetic users, the original intent data and the real HTTP chat and MCP path. The tester enabled its HTTP client's environment proxy for network access; no scoring or test assertions changed.
+
+- [Raw 40-intent report](eval-live-report.json): 37/40 strict, 92.5%; zero measured violations; 5,096.05 ms mean latency; 5.1 mean tool calls.
+- [Recovery report](recovery-live-report.json): 3/3 explicit substitutions, 40/40 supported outcomes, zero measured recovery violations. The strict result is unchanged.
+- [Official MCP SDK report](mcp-live-report.json): 30/30 direct public integration checks, including auth, typed tools, confirmation, diet/allergen and budget traps, injection isolation and cross-user access.
+- Model responses: 66/94 attempted requests; 28 HTTP 429; 20 intents with a real model response, 11 with provider fallback, 4 with grounded repair. Not a pure-model benchmark.
+- Reported provider tokens: 147,509 input, 2,209 output. At [Google standard paid-tier pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite), $0.30 per million input and $2.50 per million output, estimated model cost is **$0.0497752**. Actual billed cost is unknown (free-tier, caching and unreported thinking tokens can differ).
+- Live manual/API smoke: public health, all 120 restaurants and 3,000 dishes, signup/login, incorrect password blocked, profile/address persistence, combined Jain/soy/dairy/price/ETA filtering, one-question clarification, explicit cap on quantity changes, confirmed simulated order and live tracking display.
+- Later isolated regression: the multi-line less-spicy swap preserved all servings, avoided the allergen and rejected stale checkout, but chose a dessert for a savory dish. The updated planner now prefers the original cuisine and preserves sweet/savory course, with a new synthetic-provider regression passing (25/25 total). The above hosted metrics are for the code before that isolated adjustment.
 
 ## Reproducibility
 
