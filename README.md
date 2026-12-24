@@ -74,6 +74,12 @@ Order history shows the authenticated user's simulated order, total and a tracki
 
 [![Simulated order history](docs/screenshots/orders.webp)](docs/screenshots/orders.webp)
 
+### Live order updates in Genie
+
+After explicit confirmation, the simulated order progresses through Accepted, Preparing, Out for Delivery and Delivered. The conversation receives automatic updates over server-sent events (SSE).
+
+[![Confirmed simulated order and automatic order-status updates](docs/screenshots/tracking.webp)](docs/screenshots/tracking.webp)
+
 ### Try the conversational workflow
 
 | Say this | Genie does this |
