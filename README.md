@@ -17,7 +17,7 @@ A conversational food-ordering experience with a remote MCP commerce server.
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square)
 ![Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square)
 
-<a href="https://twiggy-genie-rpap.onrender.com"><img src="static/food-hero.webp" alt="Twiggy Genie food artwork" width="780"/></a>
+<a href="https://twiggy-genie-rpap.onrender.com"><img src="docs/screenshots/home.webp" alt="Live Twiggy Genie homepage with cuisine discovery and food concierge" width="960"/></a>
 
 [Try Genie](https://twiggy-genie-rpap.onrender.com) · [Product tour](#product-tour) · [Architecture](#architecture) · [MCP setup](#mcp-contract) · [Evaluation](#evaluation-and-results) · [Run locally](#quick-start)
 
@@ -53,6 +53,28 @@ Can someone ask their favourite AI assistant for dinner in natural language and 
 > **Simulation only.** The competition catalogue is synthetic. No real deliveries, payments or physical allergen guarantees are provided.
 
 ## Product tour
+
+Actual screenshots from the deployed application, captured 24 December 2026.
+
+### Discover dishes nearby
+
+Browse the supplied catalogue by city and food preferences. Menu cards show real catalogue prices, ratings, estimated delivery times and diet labels.
+
+[![Menu discovery](docs/screenshots/menu.webp)](docs/screenshots/menu.webp)
+
+### Connect an external assistant
+
+The MCP connection dialog provides the remote endpoint, per-user bearer token (masked), client configuration and the eight commerce tools. The independent Inspector connection is documented in the [MCP contract](#mcp-contract).
+
+[![Remote MCP connection](docs/screenshots/mcp.webp)](docs/screenshots/mcp.webp)
+
+### Review placed orders
+
+Order history shows the authenticated user's simulated order, total and a tracking entry point. No real delivery or payment is made.
+
+[![Simulated order history](docs/screenshots/orders.webp)](docs/screenshots/orders.webp)
+
+### Try the conversational workflow
 
 | Say this | Genie does this |
 |---|---|
