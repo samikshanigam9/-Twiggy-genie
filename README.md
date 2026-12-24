@@ -180,6 +180,16 @@ Open **http://127.0.0.1:8000**. The demo creates an isolated user, or you can si
 | `/mcp` | Authenticated MCP Streamable HTTP |
 | `/api/eval/token` | Required evaluator token contract |
 
+## Test access and logins
+
+No shared credentials are necessary for evaluation.
+
+- **Guest:** open the deployed app in a fresh browser session. It provisions a new isolated guest user automatically; use the profile controls to set the city, diet, allergens and budget.
+- **Signup and login:** open the Guest/profile menu, register with a unique test email (for example, `reviewer-unique@example.com`) and a password of at least eight characters that you choose. Sign out, then sign in with those same credentials. No email verification or real payment is needed for the simulated demo.
+- **Automated MCP evaluation:** use the exact `POST /api/eval/token` contract below for a fresh synthetic user and bearer token. Do not reuse another evaluator's token.
+
+Test users are isolated. The free hosting instance may lose synthetic account state on restart; create a fresh guest or test account if that occurs.
+
 ## MCP contract
 
 **Required evaluator token:** create a new profile-scoped user exactly as specified by the brief.
@@ -358,6 +368,19 @@ python scripts/evaluate_recovery.py --url http://127.0.0.1:8000 \
 | **Bonus work** | Browser voice input/output, Hinglish support and time-of-day prompts; browser voice needs supported environment and permissions. No group-order or weather implementation. |
 
 The project is designed for the supplied scoring rubric; actual judging and bonus credit depend on the live deployment and walkthrough.
+
+## AI usage log
+
+AI-assisted development is permitted by the competition brief. ChatGPT was used extensively during development, testing and documentation. Gemini is the deployed application's tool-calling model, distinct from the development assistant.
+
+| Stage | AI assistance | Verification and participant involvement |
+|---|---|---|
+| Dec 21–24 · Design and implementation | ChatGPT helped design the commerce/MCP architecture, scaffold and implement the backend, guardrails, agent, evaluation scripts and responsive UI; food hero artwork was generated for the design. | Participant supplied the brief and dataset, ran the local project on macOS, configured the Gemini API key privately, and exercised the real application. |
+| Dec 21–24 · Evaluation and debugging | ChatGPT helped diagnose failed intent cases, improve clarification and grounded recovery, and build regression tests. | Participant ran the evaluation scripts and shared actual terminal results. The hosted strict and consent-based recovery reports retain failures and fallback modes. |
+| Dec 24 · Deployment and hardening | ChatGPT helped with Render configuration, repository commits, MCP client checks and targeted regression fixes. | Participant configured hosting and environment variables, redeployed the app, manually tried ordering and provided screenshots; independent live protocol and agent tests were run against the hosted service. |
+| Dec 24 · Documentation | ChatGPT assisted with the README, architecture, walkthrough guide and screenshot gallery. | Actual screenshots were captured by the participant on the deployed website. Evaluation metrics and limitations are documented, not invented. |
+
+The repository was publicly created on Dec 24 (IST), after the brief unlocked. Earlier work began locally on Dec 21. Git history reflects actual publication dates; no commits have been backdated. The walkthrough should be used to demonstrate genuine understanding of the implementation and its trade-offs.
 
 ## Project structure
 
